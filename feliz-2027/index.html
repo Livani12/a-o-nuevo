@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Año 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#24422d;color:#f6e7bd;font:italic 900 1rem Montserrat,Arial,sans-serif;min-height:100vh;overflow:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh}
+h1{font-size:clamp(1.4rem,6vmin,3.5rem);text-transform:uppercase}
+#anio{display:flex;justify-content:center;font-size:clamp(4rem,19vmin,12rem);line-height:1}
+#anio span{opacity:.15;transform:scale(.7);transition:.35s cubic-bezier(.3,1.8,.5,1)}
+#anio span.on{opacity:1;transform:none;text-shadow:0 .05em 0 #c8202f}
+#marca{transform:scale(var(--pulso,1))}
+video{width:min(94vw,60vmin);aspect-ratio:4/3;-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent)}
+button{position:relative;z-index:3;font:inherit;background:#c8202f;color:#fff;border:0;border-radius:99px;padding:.8em 1.6em;cursor:pointer}
+button:focus-visible{outline:3px solid #f6e7bd}
+button.oculto{visibility:hidden}
+.final h1{animation:latir .8s infinite alternate}
+@keyframes latir{to{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.final h1{animation:none}#marca{transform:none}}
+</style>
+</head>
+<body>
+<canvas></canvas>
+<main>
+  <div id="marca">
+    <h1>Feliz Año</h1>
+    <div id="anio" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+  </div>
+  <video src="video.mp4" playsinline preload="auto"></video>
+  <button>Reproducir con música</button>
+</main>
+<script src="ritmo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
